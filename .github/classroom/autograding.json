@@ -1,0 +1,36 @@
+{
+  "tests": [
+    {
+      "name": "Configure + Build (Release)",
+      "setup": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DREQUIRE_STUDENT_CODE=ON",
+      "run": "cmake --build build --parallel",
+      "timeout": 240,
+      "points": 0
+    },
+
+    {
+      "name": "New Polygon has 0 sides and 0 perimeter",
+      "run": "ctest --test-dir build --output-on-failure -R \"New Polygon has 0 sides and 0 perimeter\"",
+      "timeout": 60,
+      "points": 2
+    },
+    {
+      "name": "Triangle example from assignment has correct perimeter",
+      "run": "ctest --test-dir build --output-on-failure -R \"Triangle example from assignment has correct perimeter\"",
+      "timeout": 60,
+      "points": 2
+    },
+    {
+      "name": "Square perimeter is 4 * side length",
+      "run": "ctest --test-dir build --output-on-failure -R \"Square perimeter is 4 \\* side length\"",
+      "timeout": 60,
+      "points": 2
+    },
+    {
+      "name": "Perimeter depends on point order (connects in insertion order)",
+      "run": "ctest --test-dir build --output-on-failure -R \"Perimeter depends on point order \\(connects in insertion order\\)\"",
+      "timeout": 60,
+      "points": 2
+    }
+  ]
+}
